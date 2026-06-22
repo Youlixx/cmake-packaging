@@ -30,7 +30,8 @@ jobs:
         run: cmake --build build --config Release
 
       - name: Package
-        run: cpack --config build/CPackConfig.cmake -B build
+        working-directory: build
+        run: cpack -G DEB
 
       - name: Collect packages
         run: |
