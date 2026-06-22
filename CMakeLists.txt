@@ -26,7 +26,9 @@ set(CPACK_PACKAGE_CONTACT "maintainer@example.com")
 set(CPACK_DEB_COMPONENT_INSTALL ON)
 set(CPACK_COMPONENTS_ALL lib dev app)
 
+# Setup dependency tracking for the shared library package.
 set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
+set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS_PRIVATE_DIRS "${CMAKE_BINARY_DIR}/mylib")
 
 execute_process(
     COMMAND dpkg --print-architecture
