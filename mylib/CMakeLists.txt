@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.26)
 
 project(
     mylib
-    VERSION 1.0.0
+    VERSION ${CMAKE_PROJECT_VERSION}
     DESCRIPTION "A tiny sample library to showcase CMake/CPack packaging"
     HOMEPAGE_URL "https://github.com/Youlixx/cmake-packaging"
     LANGUAGES C CXX
@@ -165,34 +165,3 @@ install(
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/pkgconfig
     COMPONENT dev
 )
-
-########################################################################################
-# CPack configuration for Debian packages                                              #
-########################################################################################
-
-set(CPACK_GENERATOR DEB)
-
-set(CPACK_PACKAGE_NAME mylib)
-set(CPACK_PACKAGE_VENDOR "example")
-set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
-set(CPACK_PACKAGE_DESCRIPTION_SUMMARY ${PROJECT_DESCRIPTION})
-set(CPACK_PACKAGE_CONTACT "maintainer@example.com")
-
-set(CPACK_DEB_COMPONENT_INSTALL ON)
-set(CPACK_COMPONENTS_ALL lib dev)
-
-set(CPACK_DEBIAN_PACKAGE_SHLIBDEPS ON)
-set(CPACK_DEBIAN_PACKAGE_ARCHITECTURE ${CMAKE_LIBRARY_ARCHITECTURE})
-
-set(CPACK_DEBIAN_LIB_PACKAGE_NAME "libmylib${PROJECT_VERSION_MAJOR}")
-set(CPACK_DEBIAN_LIB_PACKAGE_SECTION libs)
-set(CPACK_COMPONENT_LIB_DESCRIPTION "Shared library for mylib (runtime).")
-
-set(CPACK_DEBIAN_DEV_PACKAGE_NAME "libmylib-dev")
-set(CPACK_DEBIAN_DEV_PACKAGE_SECTION libdevel)
-set(CPACK_COMPONENT_DEV_DESCRIPTION "Development files for mylib (headers, CMake and pkg-config files).")
-set(CPACK_COMPONENT_DEV_DEPENDS lib)
-
-set(CPACK_DEBIAN_ENABLE_COMPONENT_DEPENDS ON)
-
-include(CPack)
