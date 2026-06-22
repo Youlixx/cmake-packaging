@@ -29,16 +29,18 @@ configure_file(
 )
 
 ########################################################################################
-# Shared library                                                                       #
+# Object library (compiled once, shared by both the shared and static targets)         #
 ########################################################################################
 
-add_library(mylib SHARED
+add_library(mylib_objects OBJECT
     src/mylib.cpp
 )
 
-add_library(mylib::mylib ALIAS mylib)
+set_target_properties(mylib_objects PROPERTIES
+    POSITION_INDEPENDENT_CODE ON
+)
 
-target_include_directories(mylib
+target_include_directories(mylib_objects
     PUBLIC
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<BUILD_INTERFACE:${CMAKE_CURRENT_BINARY_DIR}/generated>
@@ -47,9 +49,32 @@ target_include_directories(mylib
         ${CMAKE_CURRENT_SOURCE_DIR}/src
 )
 
+########################################################################################
+# Shared library                                                                       #
+########################################################################################
+
+add_library(mylib SHARED $<TARGET_OBJECTS:mylib_objects>)
+add_library(mylib::mylib ALIAS mylib)
+
+target_link_libraries(mylib PUBLIC mylib_objects)
+
 set_target_properties(mylib PROPERTIES
+    OUTPUT_NAME mylib
     VERSION ${PROJECT_VERSION}
     SOVERSION ${PROJECT_VERSION_MAJOR}
+)
+
+########################################################################################
+# Static library                                                                       #
+########################################################################################
+
+add_library(mylib_static STATIC $<TARGET_OBJECTS:mylib_objects>)
+add_library(mylib::mylib_static ALIAS mylib_static)
+
+target_link_libraries(mylib_static PUBLIC mylib_objects)
+
+set_target_properties(mylib_static PROPERTIES
+    OUTPUT_NAME mylib
 )
 
 ########################################################################################
@@ -57,7 +82,7 @@ set_target_properties(mylib PROPERTIES
 ########################################################################################
 
 install(
-    TARGETS mylib
+    TARGETS mylib mylib_static mylib_objects
     EXPORT  mylibTargets
 
     LIBRARY
