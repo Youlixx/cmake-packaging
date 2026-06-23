@@ -106,14 +106,14 @@ install(
     DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/include/mylib
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     COMPONENT dev
-    FILES_MATCHING PATTERN PATTERN "*.hpp" PATTERN "*.h"
+    FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h"
 )
 
 install(
     DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}/generated/mylib
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
     COMPONENT dev
-    PATTERN "*.hpp" PATTERN "*.h"
+    FILES_MATCHING PATTERN "*.hpp" PATTERN "*.h"
 )
 
 ########################################################################################
